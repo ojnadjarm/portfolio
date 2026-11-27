@@ -9,8 +9,7 @@ by `.github/workflows/deploy.yml`. Maintainer docs: `README.md`.
   without a count. Moodle core work is described as unverifiable by design.
 - The commit count is whatever the linked GitHub search returns, dated (`src/content/evidence.json`).
 - Amber `#ffb000` + neutrals only. No phone, no address. Find-me = GitHub + LinkedIn.
-- Graveyard = exactly `navi-agent` and `agenticneturalnetwork`. Other experiments are one-line
-  "explored" rows on KNOWLEDGE, no numbers, no links.
+- Graveyard = exactly `navi-agent` and `agenticneturalnetwork`. No other experiment rows on KNOWLEDGE.
 
 ## Layout
 - `index.html` — chrome and five empty `.screen` shells. Screens are filled at boot by

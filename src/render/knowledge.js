@@ -18,9 +18,5 @@ export default function knowledge(d) {
   '<div class="pn">' +
     '<div class="hdr"><i>[02b]</i><h2>METHOD</h2><hr></div>' +
     '<div class="stream">' + rows(d.method) + '</div>' +
-  '</div>' +
-  '<div class="pn">' +
-    '<div class="hdr"><i>[02c]</i><h2>EXPLORED</h2><hr><span class="sub">no results claimed</span></div>' +
-    '<div class="stream">' + rows(d.explored) + '</div>' +
   '</div>';
 }

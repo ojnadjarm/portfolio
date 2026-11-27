@@ -30,7 +30,7 @@ only template it; the animation code never reads it.
 | File | Holds |
 |---|---|
 | `identity.json` | Screen 01: kicker, name, hero paragraph, signature, "who" block |
-| `knowledge.json` | Screen 02: lead line, the HOT/WARM/COLD rows, the nine EXPLORED one-liners |
+| `knowledge.json` | Screen 02: lead line, the HOT/WARM/COLD rows, the METHOD rows |
 | `projects.json` | Screen 03: the cards (the first, `flagship: true`, is the large one: Moodle, at work; entry 06 is AI Avatars), one `dossier` per entry (incl. the signal `path`; a link with `exhibit` instead of `url` opens that exhibit in a modal), the graveyard panel |
 | `gallery.json` | The hidden gallery at `/portfolio/gallery/` (type `play` on the main page, or open `#play`): one entry per exhibit, media in `public/media/<id>/` |
 | `record.json` | Screen 04: dated rows |
