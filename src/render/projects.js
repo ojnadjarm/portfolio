@@ -34,7 +34,14 @@ export default function projects(d) {
     '<div class="grid stream">' + d.entries.map(card).join('') + '</div>' +
   '</div>' +
   '<div class="pn">' +
-    '<div class="hdr"><i>[03b]</i><h2>GRAVEYARD</h2><hr><span class="sub">closed out · public</span></div>' +
+    '<div class="hdr"><i>[03b]</i><h2>CONTRIBUTIONS</h2><hr><span class="sub">' + esc(d.contrib.sub) + '</span></div>' +
+    '<p class="lead">' + esc(d.contrib.lead) + '</p>' +
+    '<div class="links">' + d.contrib.links.map(function (l) {
+      return '<a class="tgt" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '<span>' + esc(l.k) + '</span></a>';
+    }).join('') + '</div>' +
+  '</div>' +
+  '<div class="pn">' +
+    '<div class="hdr"><i>[03c]</i><h2>GRAVEYARD</h2><hr><span class="sub">closed out · public</span></div>' +
     '<div class="grid stream">' + d.graveyard.map(card).join('') + '</div>' +
   '</div>';
 }

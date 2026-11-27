@@ -1,10 +1,12 @@
 [
   { "name": "the-dark-eye", "url": "https://github.com/ojnadjarm/the-dark-eye", "oneLine": "A local-first voice assistant with no chat window: an animated eye on the screen, a Node body, local ASR and TTS." },
   { "name": "ubuntu-tools", "url": "https://github.com/ojnadjarm/ubuntu-tools", "oneLine": "Machine-control CLIs and the agent fleet that runs on one Ubuntu box under systemd timers." },
-  { "name": "moodle-harness", "url": "https://github.com/ojnadjarm/moodle-harness", "oneLine": "The development harness used on every Moodle job: guidelines as checks, CI, scaffolding, versioned environments." },
+  { "name": "moodle-harness", "url": "https://github.com/ojnadjarm/moodle-harness", "oneLine": "The development harness used on every Moodle job: guidelines as checks, CI, scaffolding, versioned environments, upgrade and AI-setup tools." },
   { "name": "ai-avatars", "url": "https://github.com/ojnadjarm/ai-avatars", "oneLine": "A Godot 4 game that gives LLM agents a body in a 2D top-down world: emotion engine, A2A conversations, an MCP server." },
   { "name": "local_aicharts", "url": "https://github.com/ojnadjarm/local_aicharts", "oneLine": "A Moodle plugin: ask for a chart in plain language, get a validated SQL query and a chart on a dashboard, live or scheduled." },
   { "name": "agenticneturalnetwork", "url": "https://github.com/ojnadjarm/agenticneturalnetwork", "oneLine": "A multi-role LLM agent pipeline pointed at an ARC-AGI puzzle, abandoned after verification never passed." },
   { "name": "navi-agent", "url": "https://github.com/ojnadjarm/navi-agent", "oneLine": "An earlier tool-using agent, closed out." },
-  { "name": "quatum-learn-interface", "url": "https://github.com/ojnadjarm/quatum-learn-interface", "oneLine": "An interface for quantum-computing learning material." }
+  { "name": "quatum-learn-interface", "url": "https://github.com/ojnadjarm/quatum-learn-interface", "oneLine": "An interface for quantum-computing learning material." },
+  { "name": "moodle-local_mooblox", "url": "https://github.com/ojnadjarm/moodle-local_mooblox", "oneLine": "A Moodle plugin that turns a course into a 3D island world in the browser: a TypeScript and three.js client served by a PHP plugin." },
+  { "name": "ailearning", "url": "https://github.com/ojnadjarm/ailearning", "oneLine": "A public site of narrated cutaway plates that explain modern AI as working technical drawings, then hand the reader the dials." }
 ]

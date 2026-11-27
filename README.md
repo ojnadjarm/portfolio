@@ -31,7 +31,7 @@ only template it; the animation code never reads it.
 |---|---|
 | `identity.json` | Screen 01: kicker, name, hero paragraph, signature, "who" block |
 | `knowledge.json` | Screen 02: lead line, the HOT/WARM/COLD rows, the METHOD rows |
-| `projects.json` | Screen 03: the cards (the first, `flagship: true`, is the large one: Moodle, at work; entry 06 is AI Avatars), one `dossier` per entry (incl. the signal `path`; a link with `exhibit` instead of `url` opens that exhibit in a modal), the graveyard panel |
+| `projects.json` | Screen 03: the cards, entries 01–10 (the first, `flagship: true`, is the large one: Moodle, at work), one `dossier` per entry (incl. the signal `path`; a link with `exhibit` instead of `url` opens that exhibit in a modal), the `contrib` block (CONTRIBUTIONS panel: `sub`, `lead`, `links` to merged pull requests in other people's public repositories), the graveyard panel (entries 11–12) |
 | `gallery.json` | The hidden gallery at `/portfolio/gallery/` (type `play` on the main page, or open `#play`): one entry per exhibit, media in `public/media/<id>/` |
 | `record.json` | Screen 04: dated rows |
 | `evidence.json` | The commit count (`count`, `asOf`, `url`), GitHub and LinkedIn URLs |

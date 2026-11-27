@@ -91,6 +91,92 @@
         { "k": "REPOSITORY:", "label": "github.com/ojnadjarm/navi-agent", "url": "https://github.com/ojnadjarm/navi-agent" },
         { "k": "RENDERER:", "label": "src/renderer/renderer.ts", "url": "https://github.com/ojnadjarm/navi-agent/blob/master/src/renderer/renderer.ts" }
       ]
+    },
+    {
+      "id": "mooblox",
+      "title": "MOOBLOX",
+      "sub": "gameplay walkthrough · stills · Moodle plugin",
+      "lead": "A Moodle course as a 3D world in the browser. The walkthrough is recorded from the plugin on a demo course and sets each Moodle course page beside the world it builds; the stills come from the same recording.",
+      "media": [
+        { "kind": "video", "src": "media/mooblox/gameplay.mp4", "poster": "media/mooblox/gameplay-poster.webp", "label": "Walkthrough recorded from the plugin on a demo course, 143 s. The narration is a synthetic voice; the video starts muted." },
+        {
+          "kind": "stills",
+          "items": [
+            { "src": "media/mooblox/stills/hub-portals.webp", "alt": "The hub: one portal per course, each under a sign with its progress, gems and trophies." },
+            { "src": "media/mooblox/stills/islands-above.webp", "alt": "A course from above: a central island and one island per section, joined by bridges." },
+            { "src": "media/mooblox/stills/island-ground.webp", "alt": "An island at ground level: the avatar on a path between the props for a page, a PDF, a video and a YouTube link." },
+            { "src": "media/mooblox/stills/activity-open.webp", "alt": "A Moodle page opened in a panel inside the world, its completion marked done." },
+            { "src": "media/mooblox/stills/locked-gate.webp", "alt": "A locked gate on the bridge to an island; its sign names the activity to finish first." }
+          ]
+        }
+      ],
+      "links": [
+        { "k": "REPOSITORY:", "label": "github.com/ojnadjarm/moodle-local_mooblox", "url": "https://github.com/ojnadjarm/moodle-local_mooblox" }
+      ]
+    },
+    {
+      "id": "ailearning",
+      "title": "AILEARNING",
+      "sub": "capture of Plate I · stills · live site",
+      "lead": "Narrated cutaway plates that explain AI as machines you can tune. The capture is recorded from the live site, Plate I from the moment its narration starts; the stills come from the same public pages.",
+      "media": [
+        { "kind": "video", "src": "media/ailearning/plate-1.mp4", "poster": "media/ailearning/plate-1-poster.webp", "label": "The first 45 s of Plate I, recorded from the live site at 1920×1080. No sound: the narration is on the site." },
+        {
+          "kind": "stills",
+          "items": [
+            { "src": "media/ailearning/stills/title-sheet.webp", "alt": "The title sheet: the course drawn as one machine exploded along its centre line, Plate I in full line and the parts in preparation in phantom line." },
+            { "src": "media/ailearning/stills/plate-callouts.webp", "alt": "Plate I mid-explanation: the input tubes labelled and numbered, the narrated line as a caption below the plate." },
+            { "src": "media/ailearning/stills/callout-open.webp", "alt": "A callout opened on the first input: what an input is, its current value and the moment the narration said it." },
+            { "src": "media/ailearning/stills/exercise-dials.webp", "alt": "A Practice exercise: two examples, one set of dials, and both needles to put on their marks." }
+          ]
+        }
+      ],
+      "links": [
+        { "k": "LIVE SITE:", "label": "ojnadjarm.github.io/ailearning", "url": "https://ojnadjarm.github.io/ailearning/" },
+        { "k": "REPOSITORY:", "label": "github.com/ojnadjarm/ailearning", "url": "https://github.com/ojnadjarm/ailearning" }
+      ]
+    },
+    {
+      "id": "films",
+      "title": "FILMS IN CODE",
+      "sub": "nine films · narrated · renderers not public",
+      "lead": "Nine short films, each drawn frame by frame in code in the look of one medium, narrated by a synthetic voice over a score synthesized in numpy. I directed; Claude built them, and each film ends on its credit, \"Built by Claude\". The renderers are not in a public repository; the guides below describe each method.",
+      "media": [
+        { "kind": "video", "src": "media/films/what-makes-claude-happy.mp4", "poster": "media/films/what-makes-claude-happy.webp", "label": "What makes Claude happy? — a 3D scene scripted in Blender, 61 s, narrated. Starts muted." },
+        { "kind": "video", "src": "media/films/everything-from-one-point.mp4", "poster": "media/films/everything-from-one-point.webp", "label": "Everything from one point — sumi-e ink and watercolour, 85 s, narrated. Starts muted." },
+        { "kind": "video", "src": "media/films/what-makes-you-you.mp4", "poster": "media/films/what-makes-you-you.webp", "label": "What makes you you? — ligne claire comic, 87 s, narrated. Starts muted." },
+        { "kind": "video", "src": "media/films/light-is-two-things.mp4", "poster": "media/films/light-is-two-things.webp", "label": "Light is two things — two-ink risograph, 88 s, narrated. Starts muted." },
+        { "kind": "video", "src": "media/films/which-way-is-time-going.mp4", "poster": "media/films/which-way-is-time-going.webp", "label": "Which way is time going? — paper cut-out diorama, 84 s, narrated. Starts muted." },
+        { "kind": "video", "src": "media/films/room-for-one-more.mp4", "poster": "media/films/room-for-one-more.webp", "label": "Room for one more? — copperplate engraving, 89 s, narrated. Starts muted." },
+        { "kind": "video", "src": "media/films/every-clock-is-honest.mp4", "poster": "media/films/every-clock-is-honest.webp", "label": "Every clock is honest — charcoal and chalk on black paper, 73 s, narrated. Starts muted." },
+        { "kind": "video", "src": "media/films/the-light-never-went-out.mp4", "poster": "media/films/the-light-never-went-out.webp", "label": "The light never went out — stained glass, 82 s, narrated. Starts muted." },
+        { "kind": "video", "src": "media/films/marys-room.mp4", "poster": "media/films/marys-room.webp", "label": "Mary's room — Impressionist oil paint, 77 s, narrated. Starts muted." }
+      ],
+      "links": [
+        { "k": "GUIDES:", "label": "ubuntu-tools/KB/guides", "url": "https://github.com/ojnadjarm/ubuntu-tools/tree/master/KB/guides" },
+        { "k": "BLENDER 3D:", "label": "KB/guides/code-hero-render.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/code-hero-render.md" },
+        { "k": "INK WASH:", "label": "KB/guides/ink-wash.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/ink-wash.md" },
+        { "k": "LIGNE CLAIRE:", "label": "KB/guides/ligne-claire.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/ligne-claire.md" },
+        { "k": "RISOGRAPH:", "label": "KB/guides/riso-print.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/riso-print.md" },
+        { "k": "PAPER CUT-OUT:", "label": "KB/guides/paper-cutout.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/paper-cutout.md" },
+        { "k": "COPPERPLATE:", "label": "KB/guides/copperplate.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/copperplate.md" },
+        { "k": "CHARCOAL:", "label": "KB/guides/charcoal.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/charcoal.md" },
+        { "k": "STAINED GLASS:", "label": "KB/guides/stained-glass.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/stained-glass.md" },
+        { "k": "OIL PAINT:", "label": "KB/guides/oil-paint.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/oil-paint.md" }
+      ]
+    },
+    {
+      "id": "memory-atlas",
+      "title": "THE MEMORY ATLAS",
+      "sub": "film · how my agents remember",
+      "lead": "The film follows one correction of mine through the memory system of my agents: the note an agent writes, the nightly keeper that files it, the gate it must pass, and the hint that brings it back weeks later. I directed it; Claude wrote and rendered it, drawn with code.",
+      "media": [
+        { "kind": "video", "src": "media/memory-atlas/film.mp4", "poster": "media/memory-atlas/poster.webp", "label": "The film, 2 min 8 s, narrated by a synthetic voice. Starts muted." }
+      ],
+      "links": [
+        { "k": "THE CLI:", "label": "bin/memory", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/bin/memory" },
+        { "k": "THE SKILL:", "label": "skills/memory/SKILL.md", "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/skills/memory/SKILL.md" }
+      ]
     }
   ]
 }

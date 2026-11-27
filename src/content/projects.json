@@ -123,13 +123,86 @@
       }
     },
     {
-      "id": "card-moodle-harness",
+      "id": "card-mooblox",
       "no": "ENTRY 03",
+      "title": "MOOBLOX",
+      "p": "A Moodle plugin that turns a course into a 3D island world in the browser, for children aged 8 to 12. Each section becomes an island, each activity a place to walk to, and a restriction a locked gate. Pressing E opens the real Moodle activity inside the world; Moodle keeps the progress, so there are no tokens and no separate hosting.",
+      "repo": "moodle-local_mooblox",
+      "tags": [
+        "TypeScript",
+        "three.js",
+        "PHP",
+        "Moodle",
+        "Vite"
+      ],
+      "open": "▸ Open dossier — Enter",
+      "dossier": {
+        "id": "s-mooblox",
+        "no": "[03·03]",
+        "sub": "dossier · public repository",
+        "lead": "A Moodle local plugin that serves a three.js world from the Moodle site itself. The course is the level: sections, activities, restrictions and completion all come from Moodle. I direct the project; Claude writes the code, as the commit history and the walkthrough's end card show.",
+        "repo": "moodle-local_mooblox",
+        "cells": [
+          {
+            "b": "World from the course",
+            "p": "One web service builds the world from the course structure and completion state. Sections become islands joined by bridges, activities become props by type: a book stand for a page, a cinema for a video, an arena gate for a quiz, a locked door for a restricted activity."
+          },
+          {
+            "b": "Same origin",
+            "p": "The plugin serves the client from the Moodle site, so it runs in the student's own session: no tokens, no CORS, no hosting. An activity opens in a framed panel inside the world, and a hook gives that frame Moodle's embedded layout, without the site chrome."
+          },
+          {
+            "b": "Warp hub",
+            "p": "Every course the student can play is a portal in a hub, with its progress, gems and trophies on a sign. Walking onto a pad warps into that course; a Hub button brings the student back to the same pad."
+          },
+          {
+            "b": "Rewards",
+            "p": "XP, levels, collectibles and trophies come only from what Moodle already records: completions, grades, badges and course completion. A server-side reconciler derives them in one transaction, so no client call can add XP. No leaderboard, no shop, no random rewards."
+          }
+        ],
+        "links": [
+          {
+            "k": "SEE IT RUN:",
+            "label": "Watch the walkthrough",
+            "exhibit": "mooblox"
+          },
+          {
+            "k": "REPOSITORY:",
+            "label": "github.com/ojnadjarm/moodle-local_mooblox",
+            "url": "https://github.com/ojnadjarm/moodle-local_mooblox"
+          },
+          {
+            "k": "THE DESIGN, DOCUMENTED:",
+            "label": "ARCHITECTURE.md",
+            "url": "https://github.com/ojnadjarm/moodle-local_mooblox/blob/master/ARCHITECTURE.md"
+          },
+          {
+            "k": "THIRD-PARTY ASSETS:",
+            "label": "CREDITS.md",
+            "url": "https://github.com/ojnadjarm/moodle-local_mooblox/blob/master/CREDITS.md"
+          }
+        ],
+        "path": [
+          "MOODLE COURSE",
+          "WORLD BUILDER",
+          "ISLANDS",
+          "ACTIVITY PANEL",
+          "COMPLETION"
+        ],
+        "riskEm": "Honest calibration —",
+        "risk": "release 0.1.2, alpha, and it needs Moodle 5.0 or later. The avatars, world pieces, sounds and music are third-party CC0 assets, each credited in CREDITS.md. The walkthrough shows a demo course, not a real class.",
+        "hintHtml": "Walkthrough or repository: <u>Enter</u> on the link. Return: <u>Esc</u>, <u>←</u>, or the BACK control."
+      }
+    },
+    {
+      "id": "card-moodle-harness",
+      "no": "ENTRY 04",
       "title": "MOODLE HARNESS",
-      "p": "The development harness I use on every Moodle job: coding guidelines encoded as checks, CI that mirrors the pipeline, plugin scaffolding from a short recipe, and one command to build a versioned Moodle environment.",
+      "p": "The development harness I use on every Moodle job: coding guidelines encoded as checks, CI that mirrors the pipeline, plugin scaffolding from a short recipe, and one command to build a versioned Moodle environment. It also audits a site's add-ons before an upgrade, rehearses a timed upgrade with rollback on a throwaway site, and sets up Moodle's AI subsystem.",
       "repo": "moodle-harness",
       "tags": [
         "PHP",
+        "Python",
         "Docker",
         "phpcs",
         "PHPUnit",
@@ -138,26 +211,30 @@
       "open": "▸ Open dossier — Enter",
       "dossier": {
         "id": "s-moodle-harness",
-        "no": "[03·03]",
+        "no": "[03·04]",
         "sub": "dossier · public repository",
-        "lead": "The development harness I use on every Moodle job, packaged for Claude Code: guidelines loaded into context, a CI command, a plugin scaffolder, a local mirror of the developer docs and a Docker environment per Moodle version.",
+        "lead": "The development harness I use on every Moodle job, packaged for Claude Code: guidelines loaded into context, a CI command, a plugin scaffolder, a local mirror of the developer docs and a Docker environment per Moodle version, plus upgrade and AI-setup tools.",
         "repo": "moodle-harness",
         "cells": [
           {
             "b": "Guidelines",
-            "p": "A session hook detects a Moodle project and loads the coding guidelines, the known gotchas and the full coding style into context, with a one-line banner saying it did."
+            "p": "A session hook detects a Moodle project and loads the coding guidelines and the known gotchas into context, points the agent to the full coding style before any PHP, and shows a one-line banner saying it did."
           },
           {
             "b": "CI",
-            "p": "One command runs the code checker on the host and PHPUnit inside the discovered Moodle container. The container and the dirroot are found by mount-matching, so nothing is hardcoded."
+            "p": "One command runs each CI step where it works: the code checker and lint on the host; validation, PHPUnit, Behat and privacy tests inside the Moodle container, found by mount-matching. A step that cannot run is a named skip; the run ends in one step, exit code and time table."
           },
           {
             "b": "Scaffolding & docs",
-            "p": "A plugin skeleton is generated from a short YAML recipe by a deterministic Python generator, and the moodledev.io developer docs are mirrored locally with ranked search."
+            "p": "A plugin skeleton is generated from a short YAML recipe by a deterministic Python generator, with further generators for upgrade steps, web services, privacy providers and Behat features; the moodledev.io developer docs are mirrored locally with ranked search."
           },
           {
             "b": "Environments",
-            "p": "One Docker compose project per Moodle version, from 4.1 to 5.2, sharing a proxy, mailhog and selenium. PHP and database versions come from the release notes."
+            "p": "One Docker compose project per Moodle version, from 4.1 to 5.3, sharing a proxy, mailhog and selenium. PHP and database versions come from the release notes. An install that stops part way resumes on the next run."
+          },
+          {
+            "b": "Upgrade & AI setup",
+            "p": "Three tools for a site's next step: an add-on audit that checks each plugin against the moodle.org directory for a target release and answers keep, replace or remove; a timed 4.5 to 5.3 upgrade rehearsal with rollback on a throwaway site; an idempotent AI-subsystem setup with a drift check."
           }
         ],
         "links": [
@@ -170,6 +247,21 @@
             "k": "THE HOOKS:",
             "label": "hooks/",
             "url": "https://github.com/ojnadjarm/moodle-harness/tree/master/hooks"
+          },
+          {
+            "k": "UPGRADE AUDIT:",
+            "label": "skills/moodle-upgrade-audit/",
+            "url": "https://github.com/ojnadjarm/moodle-harness/tree/master/skills/moodle-upgrade-audit"
+          },
+          {
+            "k": "UPGRADE REHEARSAL:",
+            "label": "skills/moodle-upgrade-rehearsal/",
+            "url": "https://github.com/ojnadjarm/moodle-harness/tree/master/skills/moodle-upgrade-rehearsal"
+          },
+          {
+            "k": "AI SETUP:",
+            "label": "skills/moodle-ai-setup/",
+            "url": "https://github.com/ojnadjarm/moodle-harness/tree/master/skills/moodle-ai-setup"
           }
         ],
         "path": [
@@ -181,19 +273,20 @@
           "CI"
         ],
         "riskEm": "Honest calibration —",
-        "risk": "it is shell, Python and Markdown, not a framework. Its value is that the same rules and the same checks run on every job, on any machine, after one install script.",
+        "risk": "it is shell, Python, PHP and Markdown, not a framework. Its value is that the same rules and the same checks run on every job, on any machine, after one install script.",
         "hintHtml": "Repository: <u>Enter</u> on the link. Return: <u>Esc</u>, <u>←</u>, or the BACK control."
       }
     },
     {
       "id": "card-ubuntu-tools",
-      "no": "ENTRY 04",
+      "no": "ENTRY 05",
       "title": "UBUNTU TOOLS",
-      "p": "The harness that runs my own Ubuntu machine: machine-control CLIs and a fleet of headless agents on systemd user timers. Every change through the pc CLI is a dry run until --apply, then ledgered with its undo; a kill switch stops the fleet, and every tool call lands in an audit log.",
+      "p": "The harness that runs my own Ubuntu machine: machine-control CLIs and a fleet of headless agents on systemd user timers. Every change through the pc CLI is a dry run until --apply, then ledgered with its undo; a kill switch stops the fleet, and every tool call lands in an audit log. An orchestrator briefs the agents, a memory keeps my corrections, a vault holds the keys and a weekly swarm reviews the code.",
       "repo": "ubuntu-tools",
       "tags": [
         "Bash",
         "Python",
+        "JavaScript",
         "systemd",
         "jq",
         "Agent CLIs"
@@ -201,7 +294,7 @@
       "open": "▸ Open dossier — Enter",
       "dossier": {
         "id": "s-ubuntu-tools",
-        "no": "[03·04]",
+        "no": "[03·05]",
         "sub": "dossier · public repository",
         "lead": "Machine-control CLIs and an agent fleet on one Ubuntu box: a pc CLI that reads and changes the system, headless agents scheduled by systemd user timers, and one shared contract every agent reads. Machine-specific values live in an untracked config file.",
         "repo": "ubuntu-tools",
@@ -220,7 +313,23 @@
           },
           {
             "b": "Audit & guards",
-            "p": "An audit hook writes one JSON line per tool call, with secrets redacted. Headless agents get guard shims first on PATH that refuse git commit and push, reboots outside a maintenance window and stopping fleet units, and log each refusal."
+            "p": "An audit hook writes one JSON line per tool call, with secrets redacted. Headless agents get guard shims first on PATH that refuse git commit and push outside my personal repositories, any force-push, reboots outside a maintenance window and stopping fleet units through sudo, and log each refusal."
+          },
+          {
+            "b": "Orchestrator & briefs",
+            "p": "An orchestrator briefs the agents. Each brief holds my goal, the scope, the files to claim and a CHECK command; brief-lint fails one without it, and a stop hook holds the handback until it is green. A claims board keeps parallel agents apart; model-route picks the model per task class."
+          },
+          {
+            "b": "Memory",
+            "p": "Every session starts blank, so a correction becomes one note. A nightly keeper files each note into the core card or a project card (add, merge, replace or hold; my newer word wins), on a copy that reaches the store only through a gate. The store is a private repository."
+          },
+          {
+            "b": "Secrets vault",
+            "p": "A broker under its own system user keeps the keys sealed with systemd-creds. An agent gets an expiring lease for one secret and one ticket; its calls go through a local proxy that adds the key. Agents hold a lease, never a value; critical keys wait for an approval."
+          },
+          {
+            "b": "Weekly code review",
+            "p": "Every Saturday a review swarm reads the code in sandboxed lanes, one per area and lens. Two independent refuters test each finding; it survives only when neither can refute it. Then an agent per finding writes a failing test and a minimal fix, or retires it; unverified fixes are restored."
           }
         ],
         "links": [
@@ -253,6 +362,31 @@
             "k": "REFUSAL GUARDS:",
             "label": "bin/guards/",
             "url": "https://github.com/ojnadjarm/ubuntu-tools/tree/master/bin/guards"
+          },
+          {
+            "k": "ORCHESTRATOR & BRIEFS:",
+            "label": "ORCHESTRATOR.md",
+            "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/ORCHESTRATOR.md"
+          },
+          {
+            "k": "MEMORY:",
+            "label": "bin/memory",
+            "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/bin/memory"
+          },
+          {
+            "k": "SECRETS VAULT:",
+            "label": "vault/",
+            "url": "https://github.com/ojnadjarm/ubuntu-tools/tree/master/vault"
+          },
+          {
+            "k": "CODE REVIEW:",
+            "label": "code-review/swarm.js",
+            "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/code-review/swarm.js"
+          },
+          {
+            "k": "SEE IT EXPLAINED:",
+            "label": "Watch The Memory Atlas",
+            "exhibit": "memory-atlas"
           }
         ],
         "path": [
@@ -270,7 +404,7 @@
     },
     {
       "id": "card-dark-eye",
-      "no": "ENTRY 05",
+      "no": "ENTRY 06",
       "title": "THE DARK EYE",
       "p": "A voice assistant with a face. A Rust overlay renders an eye on the screen, a Node body routes intent, and a local worker runs speech recognition and answers in any of 53 voices. Audio never leaves the local network. Reachable from a phone.",
       "tags": [
@@ -284,7 +418,7 @@
       "open": "▸ Open dossier — Enter",
       "dossier": {
         "id": "s-dark-eye",
-        "no": "[03·05]",
+        "no": "[03·06]",
         "sub": "dossier · public repository",
         "lead": "A local-first voice assistant with no chat window: an animated eye rendered on the screen, a service on the machine, and speech recognition and synthesis that run locally.",
         "repo": "the-dark-eye",
@@ -333,7 +467,7 @@
     },
     {
       "id": "card-ai-avatars",
-      "no": "ENTRY 06",
+      "no": "ENTRY 07",
       "title": "AI AVATARS",
       "p": "A Godot 4 game that gives LLM agents a body in a 2D top-down world. Each agent keeps an emotional state, wanders with its own pathfinding, talks to other agents over an in-process Google A2A router, and acts on the world through an MCP server the game hosts. The agents themselves live in external gateways (Hermes, OpenClaw), so a conversation persists outside the game.",
       "repo": "ai-avatars",
@@ -347,7 +481,7 @@
       "open": "▸ Open dossier — Enter",
       "dossier": {
         "id": "s-ai-avatars",
-        "no": "[03·06]",
+        "no": "[03·07]",
         "sub": "dossier · public repository",
         "lead": "A Godot 4 framework that puts real LLM agents into a 2D top-down world: an avatar, an emotional state, a world to wander and each other to talk to. The tour below is recorded from the game.",
         "repo": "ai-avatars",
@@ -414,8 +548,160 @@
       }
     },
     {
+      "id": "card-ailearning",
+      "no": "ENTRY 08",
+      "title": "AILEARNING",
+      "p": "A public site that explains modern AI as narrated engineering plates: each idea is drawn as a machine with its casing cut away, explained aloud, then handed over so the reader turns the dials. The path runs from one neuron to transformers, graph networks and the frontier. Plate I, the neuron, is published; the title sheet lists the other plates as in preparation. I direct; Claude draws.",
+      "repo": "ailearning",
+      "tags": [
+        "TypeScript",
+        "three.js",
+        "GSAP",
+        "Vite",
+        "GitHub Pages"
+      ],
+      "open": "▸ Open dossier — Enter",
+      "dossier": {
+        "id": "s-ailearning",
+        "no": "[03·08]",
+        "sub": "dossier · public repository",
+        "lead": "How machines learn, drawn as machines you can tune. Plate I is live on GitHub Pages, and the capture below is recorded from it. The site credits the work as it was made: I direct; Claude draws.",
+        "repo": "ailearning",
+        "cells": [
+          {
+            "b": "The plate",
+            "p": "Plate I explains one neuron as a cutaway instrument: inputs as liquid in glass tubes, weights as red dials, the sum in a chamber, a valve, an output gauge. Ten narrated chapters walk through the machine; each part gets its label and a numbered callout as the narration names it."
+          },
+          {
+            "b": "Hands on",
+            "p": "Three chapters are played by hand: the plate guides the reader while they turn the dials themselves. Practice follows, for as long as the reader likes: exercises that ask for two needles on their marks with one set of dials, and tuning games on the same machine."
+          },
+          {
+            "b": "Built and checked",
+            "p": "TypeScript, three.js and GSAP, built with Vite. A workflow runs the type check, the unit tests and the build on every push to main, then publishes to GitHub Pages; the build checks content, links, bundle and base paths. The drawing kit is vendored and hash-checked."
+          },
+          {
+            "b": "Credit and licences",
+            "p": "Every sheet carries the same title block: drawn by Claude, directed by me. The code is MIT; the plates, unit scripts and narration are CC BY-NC 4.0; the fonts are under the SIL Open Font License; the narration voice is Kokoro, Apache-2.0."
+          }
+        ],
+        "links": [
+          {
+            "k": "LIVE SITE:",
+            "label": "ojnadjarm.github.io/ailearning",
+            "url": "https://ojnadjarm.github.io/ailearning/"
+          },
+          {
+            "k": "SEE IT RUN:",
+            "label": "Watch Plate I",
+            "exhibit": "ailearning"
+          },
+          {
+            "k": "REPOSITORY:",
+            "label": "github.com/ojnadjarm/ailearning",
+            "url": "https://github.com/ojnadjarm/ailearning"
+          },
+          {
+            "k": "THE UNIT SCRIPT:",
+            "label": "units/01-neuron/unit.json",
+            "url": "https://github.com/ojnadjarm/ailearning/blob/main/units/01-neuron/unit.json"
+          },
+          {
+            "k": "WHAT EACH LICENCE COVERS:",
+            "label": "LICENSE-content",
+            "url": "https://github.com/ojnadjarm/ailearning/blob/main/LICENSE-content"
+          }
+        ],
+        "path": [
+          "UNIT SCRIPT",
+          "NARRATION + CUES",
+          "PLATE",
+          "CALLOUTS",
+          "YOUR HANDS"
+        ],
+        "riskEm": "Honest calibration —",
+        "risk": "one plate is published. The title sheet lists the other plates as in preparation, and I give no date for them. The plates are drawn for a desktop and open on a screen at least 1024 pixels wide.",
+        "hintHtml": "Capture or repository: <u>Enter</u> on the link. Return: <u>Esc</u>, <u>←</u>, or the BACK control."
+      }
+    },
+    {
+      "id": "card-films",
+      "no": "ENTRY 09",
+      "title": "FILMS IN CODE",
+      "p": "Nine short narrated films, each a question (the Big Bang, a black hole, the Ship of Theseus, Hilbert's hotel) told in the look of one medium: ink wash, comic page, risograph, paper diorama, engraving, charcoal, stained glass, oil paint and a 3D scene. I directed them; Claude wrote the renderers and drew every frame in code, with no image or video model.",
+      "tags": [
+        "Python",
+        "numpy",
+        "pycairo",
+        "OpenCV",
+        "Blender"
+      ],
+      "open": "▸ Open dossier — Enter",
+      "dossier": {
+        "id": "s-films",
+        "no": "[03·09]",
+        "sub": "dossier · films · renderers not public",
+        "lead": "Nine short narrated films made in code, one medium each. The renderers are not in a public repository; every look has a public guide that describes its method.",
+        "cells": [
+          {
+            "b": "How a frame is made",
+            "p": "Each look is a small Python engine (numpy, pycairo, OpenCV) that a film script drives frame by frame. Ink blooms spread along a paper-fibre map, engraved lines follow the surfaces they cut, glass is lit by absorption through each piece. The 3D film is a Blender scene built by script."
+          },
+          {
+            "b": "The nine techniques",
+            "p": "Sumi-e ink and watercolour, a ligne claire comic page, a two-ink risograph, a paper cut-out diorama, a copperplate engraving, charcoal and chalk on black paper, a leaded stained-glass window, Impressionist oil paint and a 3D scene in Blender. Each has a public guide: method, commands and measured pitfalls."
+          },
+          {
+            "b": "Sound and voice",
+            "p": "Every film is narrated by a synthetic voice (Kokoro), not a recorded one. The score is synthesized in numpy on the same cues as the pictures and mixed well under the voice; the captions light up word by word as they are spoken."
+          },
+          {
+            "b": "Credit",
+            "p": "I directed; Claude wrote the narration, the renderers and every frame in code, as each film's own end card says: \"Built by Claude\". The guides are public; the renderers and the film scripts are not in a public repository."
+          }
+        ],
+        "links": [
+          {
+            "k": "SEE IT RUN:",
+            "label": "Watch the nine films",
+            "exhibit": "films"
+          },
+          {
+            "k": "GUIDES:",
+            "label": "ubuntu-tools/KB/guides",
+            "url": "https://github.com/ojnadjarm/ubuntu-tools/tree/master/KB/guides"
+          },
+          {
+            "k": "INK WASH:",
+            "label": "KB/guides/ink-wash.md",
+            "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/ink-wash.md"
+          },
+          {
+            "k": "COPPERPLATE:",
+            "label": "KB/guides/copperplate.md",
+            "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/copperplate.md"
+          },
+          {
+            "k": "STAINED GLASS:",
+            "label": "KB/guides/stained-glass.md",
+            "url": "https://github.com/ojnadjarm/ubuntu-tools/blob/master/KB/guides/stained-glass.md"
+          }
+        ],
+        "path": [
+          "SCRIPT",
+          "VOICE",
+          "FRAMES",
+          "SCORE",
+          "FILM"
+        ],
+        "riskEm": "Honest calibration —",
+        "risk": "the renderers are not in a public repository, so a visitor can read how each look is made but cannot run it: \"no image or video model\" rests on the guides and on my word. The narration is a synthetic voice.",
+        "hintHtml": "Films or guides: <u>Enter</u> on the link. Return: <u>Esc</u>, <u>←</u>, or the BACK control."
+      }
+    },
+    {
       "id": "card-small-model",
-      "no": "ENTRY 07",
+      "no": "ENTRY 10",
       "title": "SMALL-MODEL RESEARCH",
       "p": "Distillation and pruning experiments run on a consumer GPU. The code and the measurements are not public, so there is nothing here to check; the entry is listed for completeness, without figures.",
       "tags": [
@@ -427,7 +713,7 @@
       "open": "▸ Open dossier — Enter",
       "dossier": {
         "id": "s-small-model",
-        "no": "[03·07]",
+        "no": "[03·10]",
         "sub": "dossier · private",
         "lead": "Distillation and pruning experiments on a consumer GPU. The code and the measurements are private, so this dossier describes the setup and claims no result.",
         "cells": [
@@ -460,7 +746,7 @@
   "graveyard": [
     {
       "id": "card-agenticnn",
-      "no": "ENTRY 08 — CLOSED",
+      "no": "ENTRY 11 — CLOSED",
       "title": "AGENTICNN",
       "p": "A multi-role LLM agent pipeline — project manager, specialists, integrator, programmer, QA, toolsmith — that I pointed at an ARC-AGI puzzle: the agents write numpy code over a small hand-built DSL. The planning stages completed every time; the code-generation stage never passed verification. I stopped there. The run log is public, so the failures can be counted. Public repository — github.com/ojnadjarm/agenticneturalnetwork.",
       "tags": [
@@ -472,7 +758,7 @@
       "open": "▸ Open dossier — Enter",
       "dossier": {
         "id": "s-agenticnn",
-        "no": "[03·08]",
+        "no": "[03·11]",
         "sub": "dossier · closed · public",
         "lead": "A multi-role LLM agent pipeline pointed at an ARC-AGI puzzle. Abandoned in August 2025 after the code-generation stage never passed verification; the repository stays public as the record.",
         "repo": "agenticneturalnetwork",
@@ -505,7 +791,7 @@
     },
     {
       "id": "card-navi-agent",
-      "no": "ENTRY 09 — CLOSED",
+      "no": "ENTRY 12 — CLOSED",
       "title": "NAVI-AGENT",
       "p": "An Electron desktop notifier for AI agents: a floating Navi fairy that hosts an MCP server with one tool, notify(kind, message, title?), and rings, changes colour and shows a speech bubble when an agent calls it. Windows-only. I finished it as a small tool and left it there. Public repository — github.com/ojnadjarm/navi-agent.",
       "tags": [
@@ -518,7 +804,7 @@
       "open": "▸ Open dossier — Enter",
       "dossier": {
         "id": "s-navi-agent",
-        "no": "[03·09]",
+        "no": "[03·12]",
         "sub": "dossier · closed · public",
         "lead": "An Electron desktop notifier for AI agents: a floating fairy that hosts an MCP server with one tool. Finished as a small tool in July 2026 and left there; the repository is closed.",
         "repo": "navi-agent",
@@ -554,5 +840,21 @@
         "hintHtml": "Repository: <u>Enter</u> on the link. Return: <u>Esc</u>, <u>←</u>, or the BACK control."
       }
     }
-  ]
+  ],
+  "contrib": {
+    "sub": "other people's public repositories · my part",
+    "lead": "Work merged into public repositories I do not own. Each link opens the merged pull requests from my account, so my part can be read apart from the rest.",
+    "links": [
+      {
+        "k": "MY MERGED PULL REQUESTS:",
+        "label": "CLI Avatars — pixel-art desktop avatars for running agent sessions",
+        "url": "https://github.com/RunarStudio/cli-avatars/pulls?q=is%3Apr+author%3Aojnadjarm+is%3Amerged"
+      },
+      {
+        "k": "MY MERGED PULL REQUESTS:",
+        "label": "Copiloto — offline car-maintenance app with a 3D model",
+        "url": "https://github.com/Rasalas93/AplicationCar/pulls?q=is%3Apr+author%3Aojnadjarm+is%3Amerged"
+      }
+    ]
+  }
 }
